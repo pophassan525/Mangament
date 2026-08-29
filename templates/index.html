@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الموظفين | Employee Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="hazard-strip"></div>
+
+<div class="wrap">
+
+  <header class="plant-header">
+    <div class="plant-id">
+      <span class="plant-tag">PLANT&nbsp;NO.&nbsp;07</span>
+      <h1>لوحة تحكم الموظفين <span class="en">EMPLOYEE CONTROL PANEL</span></h1>
+      <p class="sub">إدارة بيانات المصنع — إضافة، تعديل، حذف ومتابعة الرواتب في مكان واحد</p>
+    </div>
+    <div class="rivet-plate">
+      <span class="rivet"></span><span class="rivet"></span>
+      <span class="rivet"></span><span class="rivet"></span>
+    </div>
+  </header>
+
+  <section class="gauges" id="gauges">
+    <div class="gauge-card">
+      <div class="gauge" id="gauge-count" style="--pct:0"><span id="stat-count">0</span></div>
+      <div class="gauge-label">عدد الموظفين<br><span class="en">TOTAL STAFF</span></div>
+    </div>
+    <div class="gauge-card">
+      <div class="gauge" id="gauge-payroll" style="--pct:0"><span id="stat-payroll">0</span></div>
+      <div class="gauge-label">إجمالي الرواتب<br><span class="en">TOTAL PAYROLL</span></div>
+    </div>
+    <div class="gauge-card">
+      <div class="gauge" id="gauge-age" style="--pct:0"><span id="stat-age">0</span></div>
+      <div class="gauge-label">متوسط العمر<br><span class="en">AVG. AGE</span></div>
+    </div>
+    <div class="gauge-card">
+      <div class="gauge" id="gauge-salary" style="--pct:0"><span id="stat-salary">0</span></div>
+      <div class="gauge-label">متوسط الراتب<br><span class="en">AVG. SALARY</span></div>
+    </div>
+  </section>
+
+  <section class="panels">
+
+    <div class="panel entry-panel">
+      <div class="panel-head">
+        <span class="panel-index">01</span>
+        <h2>بطاقة تسجيل موظف <span class="en">NEW EMPLOYEE CARD</span></h2>
+      </div>
+      <form id="add-form" class="punch-form">
+        <label>الاسم <span class="en">NAME</span>
+          <input type="text" id="f-name" required placeholder="اسم الموظف">
+        </label>
+        <label>العمر <span class="en">AGE</span>
+          <input type="number" id="f-age" required min="16" max="80" placeholder="30">
+        </label>
+        <label>الراتب <span class="en">SALARY</span>
+          <input type="number" id="f-salary" required min="0" placeholder="8000">
+        </label>
+        <label>القسم <span class="en">DEPARTMENT</span>
+          <input type="text" id="f-department" placeholder="Production">
+        </label>
+        <button type="submit" class="btn btn-amber">تسجيل الموظف ➜ PUNCH IN</button>
+      </form>
+    </div>
+
+    <div class="panel tools-panel">
+      <div class="panel-head">
+        <span class="panel-index">02</span>
+        <h2>أدوات سريعة <span class="en">QUICK TOOLS</span></h2>
+      </div>
+
+      <div class="tool-block">
+        <h3>تحديث راتب بالاسم <span class="en">UPDATE SALARY BY NAME</span></h3>
+        <div class="tool-row">
+          <input type="text" id="us-name" placeholder="اسم الموظف">
+          <input type="number" id="us-salary" placeholder="الراتب الجديد">
+          <button class="btn btn-steel" id="btn-update-salary">تحديث</button>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <h3>حذف حسب نطاق العمر <span class="en">DELETE BY AGE RANGE</span></h3>
+        <div class="tool-row">
+          <input type="number" id="del-from" placeholder="من">
+          <input type="number" id="del-to" placeholder="إلى">
+          <button class="btn btn-danger" id="btn-delete-range">حذف النطاق</button>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <h3>بحث <span class="en">SEARCH</span></h3>
+        <input type="text" id="search-box" placeholder="ابحث بالاسم أو القسم...">
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel roster-panel">
+    <div class="panel-head">
+      <span class="panel-index">03</span>
+      <h2>سجل الموظفين <span class="en">STAFF ROSTER</span></h2>
+      <span class="stamp" id="row-count">0 EMPLOYEES</span>
+    </div>
+    <div class="table-scroll">
+      <table id="roster-table">
+        <thead>
+          <tr>
+            <th class="en">ID</th>
+            <th>الاسم <span class="en">NAME</span></th>
+            <th>العمر <span class="en">AGE</span></th>
+            <th>الراتب <span class="en">SALARY</span></th>
+            <th>القسم <span class="en">DEPT.</span></th>
+            <th class="en">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="roster-body">
+        </tbody>
+      </table>
+      <p id="empty-msg" class="empty-msg">لا يوجد موظفين مسجلين حتى الآن — ابدأ بإضافة أول موظف.<br><span class="en">NO EMPLOYEES ON FILE YET.</span></p>
+    </div>
+    <div class="pager" id="pager">
+      <button class="btn btn-ghost" id="pager-prev">◀ السابق</button>
+      <span id="pager-info" class="en">PAGE 1 / 1</span>
+      <button class="btn btn-ghost" id="pager-next">التالي ▶</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- edit modal -->
+<div id="edit-modal" class="modal-overlay">
+  <div class="modal">
+    <h3>تعديل بيانات الموظف <span class="en">EDIT EMPLOYEE</span></h3>
+    <input type="hidden" id="edit-id">
+    <label>الاسم<input type="text" id="edit-name"></label>
+    <label>العمر<input type="number" id="edit-age"></label>
+    <label>الراتب<input type="number" id="edit-salary"></label>
+    <label>القسم<input type="text" id="edit-department"></label>
+    <div class="modal-actions">
+      <button class="btn btn-steel" id="edit-save">حفظ التعديل</button>
+      <button class="btn btn-ghost" id="edit-cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
